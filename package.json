@@ -1,0 +1,12 @@
+{
+  "name": "muse-video-automation",
+  "version": "1.0.0",
+  "description": "Split scripts into scenes, queue Muse Video generations within your credits or API budget, and merge exports.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server/proxy.mjs",
+    "test": "python3 -m pytest tests -q || python3 tests/test_splitter.py"
+  },
+  "engines": { "node": ">=18" }
+}
