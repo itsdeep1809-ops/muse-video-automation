@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muse Video Automation</title>
+<meta name="description" content="Split scripts into scenes, queue Muse Video generations within your own credits or API budget, and export merged videos.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Muse Video Automation</h1>
+    <p>Script → scenes → queue → merged video. Your credits, your limit.</p>
+  </div>
+  <span class="badge">Open source · MIT</span>
+</header>
+
+<main>
+  <section class="card notice">
+    <strong>Two honest modes.</strong>
+    <span><b>Muse App:</b> use the credits already in your Muse account — this tool prepares prompts one by one, you generate in Muse, then import the clip back. <b>Official API:</b> Meta Model API (<code>muse-video-2.0</code>) is separate pay-as-you-go billing, about $0.08/second at 720p. This tool never bypasses limits and never asks for session tokens.</span>
+  </section>
+
+  <section class="grid two">
+    <div class="card">
+      <h2>1 · Mode &amp; limit</h2>
+      <label>Mode
+        <select id="mode">
+          <option value="app">Muse App credits (assisted)</option>
+          <option value="api">Official Meta Model API</option>
+        </select>
+      </label>
+      <div id="appLimit">
+        <label>Remaining Muse app video credits (enter what Muse shows you)
+          <input id="appCredits" type="number" min="0" step="1" value="6">
+        </label>
+        <p class="hint">No official endpoint exposes app credits, so this number is yours to enter. It decreases only when you mark a scene generated.</p>
+      </div>
+      <div id="apiLimit" hidden>
+        <label>API budget cap (USD)
+          <input id="apiBudget" type="number" min="0" step="0.10" value="2.00">
+        </label>
+        <label>Local proxy URL (recommended — keeps your key in your own server env)
+          <input id="proxyUrl" type="url" value="http://localhost:8787" autocomplete="off">
+        </label>
+        <label>Or paste MODEL_API_KEY for this tab only (never saved)
+          <input id="apiKey" type="password" autocomplete="off" placeholder="Leave empty if using local proxy">
+        </label>
+        <p class="hint">Get a key at dev.meta.ai. Direct browser calls may be blocked by CORS; the included local proxy avoids that.</p>
+      </div>
+      <div class="stats">
+        <div><span id="statLimitLabel">Credits left</span><b id="statLimit">6</b></div>
+        <div><span>Scenes queued</span><b id="statScenes">0</b></div>
+        <div><span>Estimated cost</span><b id="statCost">$0.00</b></div>
+        <div><span>Completed</span><b id="statDone">0</b></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2 · Project &amp; consistency</h2>
+      <label>Project title <input id="title" value="Roz Ek Sachhi Kahani — Episode 1"></label>
+      <label>Preset
+        <select id="preset">
+          <option value="9:16">Facebook Reel / YouTube Short · 9:16</option>
+          <option value="16:9">YouTube · 16:9</option>
+          <option value="1:1">Square post · 1:1</option>
+          <option value="4:3">Classic · 4:3</option>
+          <option value="3:4">Portrait · 3:4</option>
+          <option value="21:9">Cinematic · 21:9</option>
+        </select>
+      </label>
+      <label>Seconds per scene (API allows 4–30)
+        <input id="sceneSeconds" type="number" min="4" max="30" step="1" value="8">
+      </label>
+      <label>Character bible (repeated in every prompt)
+        <textarea id="character" rows="2">Same lead character in every scene: a 35-year-old Indian man, short black hair, plain dark kurta, calm expressive face. Do not change his face, age or clothes.</textarea>
+      </label>
+      <label>Visual style &amp; camera
+        <textarea id="style" rows="2">Ultra-realistic historical documentary, cinematic lighting, natural human movement, slow push-in and gentle tracking shots, realistic ocean and period detail, no text, no watermark.</textarea>
+      </label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3 · Script</h2>
+    <textarea id="script" rows="8">दिसंबर 1872 में अटलांटिक महासागर में एक जहाज मिला। जहाज पर खाना तैयार था, सामान अपनी जगह पर था, लेकिन एक भी इंसान नहीं था। कप्तान का कमरा खुला था और आखिरी लॉगबुक में सब कुछ सामान्य लिखा था। लाइफबोट गायब थी, फिर भी जहाज पर लड़ाई या तूफ़ान के कोई निशान नहीं थे। आज भी कोई नहीं जानता कि उस जहाज के लोग कहाँ गए।</textarea>
+    <div class="row">
+      <button id="splitBtn" class="primary">Split into scenes &amp; prompts</button>
+      <button id="clearBtn">Clear</button>
+      <span class="hint" id="scriptHint"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="row spread">
+      <h2>4 · Scene queue</h2>
+      <div class="row">
+        <button id="runBtn" class="primary">Run queue one by one</button>
+        <button id="pauseBtn">Pause</button>
+      </div>
+    </div>
+    <p class="hint">App mode: copy each prompt into Muse, generate, download the clip, then import it here and mark the scene done. API mode: the queue creates, polls and downloads each job, with at most 2 retries and a hard budget stop.</p>
+    <div id="scenes" class="scenes"><p class="empty">No scenes yet. Split a script above.</p></div>
+  </section>
+
+  <section class="grid two">
+    <div class="card">
+      <h2>5 · Voice, captions &amp; music</h2>
+      <div class="row">
+        <button id="ttsBtn">▶ Hindi voiceover preview</button>
+        <button id="srtBtn">Download captions (.srt)</button>
+        <button id="voBtn">Download voiceover script</button>
+      </div>
+      <label>Background music file (optional, for browser export)
+        <input id="music" type="file" accept="audio/*">
+      </label>
+      <label class="check"><input id="burnCaptions" type="checkbox" checked> Show captions on exported video</label>
+      <p class="hint">For a recorded Hindi voice file, burned subtitles, transitions and MP4 output, use <code>tools/merge_ffmpeg.py</code> from this repo.</p>
+    </div>
+
+    <div class="card">
+      <h2>6 · Merge &amp; export</h2>
+      <label>Export size
+        <select id="exportSize">
+          <option value="720">720p (native API size)</option>
+          <option value="1080">1080p (upscale)</option>
+          <option value="2160">4K-class (upscale)</option>
+        </select>
+      </label>
+      <div class="row">
+        <button id="mergeBtn" class="primary">Merge clips &amp; export WebM</button>
+        <button id="projectBtn">Download project JSON</button>
+      </div>
+      <p class="hint" id="exportHint">Browser export plays clips in order and records them with captions. Keep this tab open while it runs.</p>
+      <video id="finalPreview" controls playsinline hidden></video>
+      <a id="finalDownload" hidden download="muse-video-final.webm">Download merged video</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="row spread"><h2>History &amp; usage</h2><button id="clearHistoryBtn">Clear history</button></div>
+    <ul id="history" class="history"></ul>
+  </section>
+
+  <footer>
+    Official docs: <a href="https://dev.meta.ai/docs/muse-video" target="_blank" rel="noopener">Muse Video 2 API</a> ·
+    <a href="https://dev.meta.ai/docs/overview" target="_blank" rel="noopener">Meta Model API</a>.
+    Not affiliated with Meta. Generation is never unlimited unless your own account quota says so.
+  </footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>
