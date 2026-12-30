@@ -1,0 +1,46 @@
+{
+  "title": "Mary Celeste",
+  "preset": "9:16",
+  "scenes": [
+    {
+      "narration": "दिसंबर 1872 में अटलांटिक महासागर में एक जहाज मिला।",
+      "duration": 8,
+      "ratio": "9:16",
+      "status": "queued",
+      "retries": 0,
+      "prompt": "Scene 1 of 5. Create one continuous 8-second 9:16 cinematic video clip with natural sound.\nStory moment to show visually (do not render this text on screen): दिसंबर 1872 में अटलांटिक महासागर में एक जहाज मिला।\nCharacter consistency: Same lead character, face, age and clothes in every scene.\nStyle and camera: Ultra-realistic cinematic documentary, natural movement, slow push-in.\nNatural human movement, believable expressions, smooth camera animation, consistent location, clothes, lighting and colour grade.\nNo subtitles, no captions, no watermark, no logo, no morphing faces."
+    },
+    {
+      "narration": "जहाज पर खाना तैयार था, सामान अपनी जगह पर था, लेकिन एक भी इंसान नहीं था।",
+      "duration": 8,
+      "ratio": "9:16",
+      "status": "queued",
+      "retries": 0,
+      "prompt": "Scene 2 of 5. Create one continuous 8-second 9:16 cinematic video clip with natural sound.\nStory moment to show visually (do not render this text on screen): जहाज पर खाना तैयार था, सामान अपनी जगह पर था, लेकिन एक भी इंसान नहीं था।\nCharacter consistency: Same lead character, face, age and clothes in every scene.\nStyle and camera: Ultra-realistic cinematic documentary, natural movement, slow push-in.\nNatural human movement, believable expressions, smooth camera animation, consistent location, clothes, lighting and colour grade.\nNo subtitles, no captions, no watermark, no logo, no morphing faces."
+    },
+    {
+      "narration": "कप्तान का कमरा खुला था और आखिरी लॉगबुक में सब कुछ सामान्य लिखा था।",
+      "duration": 8,
+      "ratio": "9:16",
+      "status": "queued",
+      "retries": 0,
+      "prompt": "Scene 3 of 5. Create one continuous 8-second 9:16 cinematic video clip with natural sound.\nStory moment to show visually (do not render this text on screen): कप्तान का कमरा खुला था और आखिरी लॉगबुक में सब कुछ सामान्य लिखा था।\nCharacter consistency: Same lead character, face, age and clothes in every scene.\nStyle and camera: Ultra-realistic cinematic documentary, natural movement, slow push-in.\nNatural human movement, believable expressions, smooth camera animation, consistent location, clothes, lighting and colour grade.\nNo subtitles, no captions, no watermark, no logo, no morphing faces."
+    },
+    {
+      "narration": "लाइफबोट गायब थी, फिर भी जहाज पर लड़ाई या तूफ़ान के कोई निशान नहीं थे।",
+      "duration": 8,
+      "ratio": "9:16",
+      "status": "queued",
+      "retries": 0,
+      "prompt": "Scene 4 of 5. Create one continuous 8-second 9:16 cinematic video clip with natural sound.\nStory moment to show visually (do not render this text on screen): लाइफबोट गायब थी, फिर भी जहाज पर लड़ाई या तूफ़ान के कोई निशान नहीं थे।\nCharacter consistency: Same lead character, face, age and clothes in every scene.\nStyle and camera: Ultra-realistic cinematic documentary, natural movement, slow push-in.\nNatural human movement, believable expressions, smooth camera animation, consistent location, clothes, lighting and colour grade.\nNo subtitles, no captions, no watermark, no logo, no morphing faces."
+    },
+    {
+      "narration": "आज भी कोई नहीं जानता कि उस जहाज के लोग कहाँ गए।",
+      "duration": 8,
+      "ratio": "9:16",
+      "status": "queued",
+      "retries": 0,
+      "prompt": "Scene 5 of 5. Create one continuous 8-second 9:16 cinematic video clip with natural sound.\nStory moment to show visually (do not render this text on screen): आज भी कोई नहीं जानता कि उस जहाज के लोग कहाँ गए।\nCharacter consistency: Same lead character, face, age and clothes in every scene.\nStyle and camera: Ultra-realistic cinematic documentary, natural movement, slow push-in.\nNatural human movement, believable expressions, smooth camera animation, consistent location, clothes, lighting and colour grade.\nNo subtitles, no captions, no watermark, no logo, no morphing faces."
+    }
+  ]
+}
