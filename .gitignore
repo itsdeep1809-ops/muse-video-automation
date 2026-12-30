@@ -1,0 +1,8 @@
+.env
+clips/
+*.mp4
+*.webm
+final.mp4
+project.json
+__pycache__/
+node_modules/
